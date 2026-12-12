@@ -1,0 +1,82 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="home">
+    <h1>Welcome</h1>
+    <h2>@ViewBag.HomeTitle</h2>
+    <p>Add,view and manage student details easily</p>
+
+    <a class="btn-yellow" asp-controller="Students" asp-action="Index"> View Student</a>
+    
+    <a class="btn-blue" asp-controller="Students" asp-action="Create"> Create Student</a>
+
+    @{
+    var players = new[]
+    {
+        (Photo: "harvey.jpg", Name: "Heavey spector", Sport: "Law Firm"),
+        (Photo: "markshelby.jpg", Name: "Mark Shelby", Sport: "Snooker"),
+        (Photo: "conorMCgregor.jpg", Name: "CONOR MCgregor", Sport: "UFC"),
+        (Photo: "messi.jpg", Name: "Messi", Sport: "Football"),
+        (Photo: "lewis.jpg", Name: "Lewis hl", Sport: "F1")
+    };
+}
+<div class="row row-cols-2 row-cols-md-5 g-3 mt-4 text-center">
+    @foreach (var p in players)
+    {
+        <div class="col">
+            <img src="~/images/players/@p.Photo" alt="@p.Name" class="player-img" />
+            <h6 class="mt-2 mb-0">@p.Name</h6>
+            <small class="text-danger">@p.Sport</small>
+        </div>
+    }
+</div>
+
+    <p class="learn">Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+
+<style>
+    .home{
+        text-align: center;
+        padding:20px 20px;
+    }
+    .homw h2{
+        color:brown;
+        font-size:40px;
+        font-weight:bold;
+        margin-bottom:10px;
+    }
+    .home p{
+        color:red;
+        font-size:18px;
+        margin-bottom:30px;
+    }
+    .btn-yellow,.btn-blue{
+        display:inline-block;
+        padding:12px 24px;
+        margin:5px;
+        border-radius:8px;
+        text-decoration:none;
+        font-weight:bold;
+
+    }
+    .btn-yellow{
+        background-color:deeppink;
+        color:white;
+    }
+
+    .btn-blue {
+        background-color: deeppink;
+        color: white;
+    }
+
+    .btn-yellow:hover {
+        opacity:0.9;
+    }
+
+    .home .learn{
+        margin-top:250px;
+        font-size:14px;
+        color:gray;
+    }
+</style>

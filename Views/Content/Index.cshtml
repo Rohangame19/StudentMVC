@@ -1,0 +1,13 @@
+﻿@model List<StudendMVC.Models.SiteContent>
+
+<h2>Site Content</h2>
+<table class="table">
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.Key</td>
+            <td>@c.Value</td>
+            <td><a asp-action="Edit" asp-route-id="@c.Id">Edit</a></td>
+        </tr>
+    }
+</table>

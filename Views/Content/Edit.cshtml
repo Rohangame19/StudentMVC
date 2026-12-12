@@ -1,0 +1,13 @@
+﻿@model StudendMVC.Models.SiteContent
+
+<h2>Edit Content</h2>
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id"/>
+     <input type="hidden" asp-for="Key" />
+    <input asp-for="Value" class="form-control" />
+    <button type="submit" class="btn btn-primary mt-2">Save</button>
+
+
+
+
+</form>

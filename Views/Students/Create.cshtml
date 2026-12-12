@@ -1,0 +1,109 @@
+@model StudendMVC.Models.Student
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+
+
+
+
+<div class="form-box">
+   <h1>Add New Student</h1>
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="FullName" class="control-label"></label>
+                <input asp-for="FullName" class="form-control" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Phone" class="control-label"></label>
+                <input asp-for="Phone" class="form-control" />
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="GenderID" class="control-label"></label>
+                <select asp-for="GenderID" class="form-control" />
+                <option value="">--Select Gender-- </option>
+                <option value="1">Male</option>
+                 <option value="2">Female</option>
+                <option value="3">Other</option>
+                </select>
+                <span asp-validation-for="GenderID" class="text-danger"></span>
+            </div>
+
+          @*   <div class="form-group">
+                <label asp-for="Gender" class="control-label"></label>
+                <input asp-for="Gender" class="form-control" />
+                <span asp-validation-for="Gender" class="text-danger"></span>
+            </div> *@
+            <div class="btn-save">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+
+            <a asp-action="Index" class="back-link">Back to List</a>
+        </form>
+    </div>
+
+
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+<<style>
+    .form-box{
+        max-width: 450px;
+        margin: 30px auto;
+        background: white;
+        padding:30px;
+        border-radius:10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .form-box h1{
+        text-align:center;
+        color:hotpink;
+        margin-bottom: 25px;
+    }
+    .form-group{
+        margin-bottom:15px;
+    }
+    .form-group label{
+        display:block;
+        font-weight: bold;
+        margin-bottom:5px;
+        color:orangered;
+    }
+    .form-group input,
+    .form-group select{
+        width:100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius:6px;
+        font-size:15px;
+    }
+    .btn-save{
+        width:100%;
+        padding:12px;
+        background-color:yellow;
+        color:white;
+        border:none;
+        border-radius:6px;
+        font-size:16px;
+        font-weight:bold;
+        cursor:pointer;
+    }
+    .btn-save:hover{
+        background-color:burlywood;
+    }
+</style>  
